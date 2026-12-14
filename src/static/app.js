@@ -40,6 +40,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let searchQuery = "";
   let currentDay = "";
   let currentTimeRange = "";
+  let sharedActivity = new URLSearchParams(window.location.search).get("activity");
+  if (sharedActivity) {
+    searchQuery = sharedActivity;
+    searchInput.value = sharedActivity;
+  }
 
   // Authentication state
   let currentUser = null;
@@ -422,6 +427,10 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(allActivities).forEach(([name, details]) => {
       const activityType = getActivityType(name, details.description);
 
+      if (sharedActivity && name !== sharedActivity) {
+        return;
+      }
+
       // Apply category filter
       if (currentFilter !== "all" && activityType !== currentFilter) {
         return;
@@ -571,7 +580,46 @@ document.addEventListener("DOMContentLoaded", () => {
         `
         }
       </div>
+      <div class="share-actions" aria-label="Share activity">
+        <span>Share:</span>
+        <a class="share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <button type="button" class="copy-link">Copy link</button>
+      </div>
+      <div class="share-status" role="status"></div>
     `;
+
+    const activityUrl = new URL(window.location.pathname, window.location.origin);
+    activityUrl.searchParams.set("activity", name);
+    const shareText = `Check out ${name} at Mergington High School!`;
+    const whatsappUrl = new URL("https://wa.me/");
+    whatsappUrl.searchParams.set("text", `${shareText} ${activityUrl.href}`);
+    const facebookUrl = new URL("https://www.facebook.com/sharer/sharer.php");
+    facebookUrl.searchParams.set("u", activityUrl.href);
+
+    const whatsappLink = activityCard.querySelector(".share-whatsapp");
+    whatsappLink.href = whatsappUrl.href;
+    whatsappLink.setAttribute("aria-label", `Share ${name} on WhatsApp`);
+    const facebookLink = activityCard.querySelector(".share-facebook");
+    facebookLink.href = facebookUrl.href;
+    facebookLink.setAttribute("aria-label", `Share ${name} on Facebook`);
+
+    const copyButton = activityCard.querySelector(".copy-link");
+    copyButton.setAttribute("aria-label", `Copy link to ${name}`);
+    copyButton.addEventListener("click", async () => {
+      const status = activityCard.querySelector(".share-status");
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error("Clipboard is unavailable");
+        }
+        await navigator.clipboard.writeText(activityUrl.href);
+        status.textContent = "Link copied.";
+      } catch (error) {
+        console.error("Could not copy activity link:", error);
+        status.textContent = "Could not copy the link. Copy it from the prompt.";
+        window.prompt("Copy this activity link:", activityUrl.href);
+      }
+    });
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
@@ -594,12 +642,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Event listeners for search and filter
   searchInput.addEventListener("input", (event) => {
+    sharedActivity = null;
     searchQuery = event.target.value;
     displayFilteredActivities();
   });
 
   searchButton.addEventListener("click", (event) => {
     event.preventDefault();
+    sharedActivity = null;
     searchQuery = searchInput.value;
     displayFilteredActivities();
   });

@@ -190,6 +190,35 @@ section h3 {
   justify-content: center;
 }
 
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+}
+
+.share-actions a,
+.share-actions button {
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.share-actions a:hover,
+.share-actions button:hover {
+  color: var(--primary-light);
+}
+
+.share-status:not(:empty) {
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
 /* Activity Tag */
 .activity-tag {
   position: absolute;
