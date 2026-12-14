@@ -37,6 +37,16 @@ These dependencies will be installed when you run `pip install -r src/requiremen
 - FastAPI's auto-reload feature will automatically restart the server when you make code changes
 - Use the interactive API documentation at `/docs` to test your endpoints
 
+### Testing activity sharing
+
+With Node.js and Chrome or Chromium installed, run:
+
+```bash
+node --test src/tests/sharing.test.js
+```
+
+Set `CHROME_BIN` to the browser's path if it is not installed in a standard location.
+
 ## Usage
 
 ### Running the application
