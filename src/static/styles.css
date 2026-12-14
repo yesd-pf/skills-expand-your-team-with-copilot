@@ -1,10 +1,13 @@
 /* Color palette */
 :root {
+  color-scheme: light;
+
   /* Primary colors */
   --primary: #1a237e;
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --heading: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -32,6 +35,28 @@
   --info-light: #d1ecf1;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #3949ab;
+  --primary-light: #4d5fc1;
+  --primary-dark: #283593;
+  --heading: #b8c2ff;
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-primary: #eeeeee;
+  --text-secondary: #bbbbbb;
+  --border: #444444;
+  --border-light: #333333;
+  --border-focus: #777777;
+  --success: #81c784;
+  --success-light: #18371f;
+  --warning-light: #3b2e14;
+  --error: #ef9a9a;
+  --error-light: #421c22;
+  --info: #80deea;
+  --info-light: #15343b;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -48,6 +73,15 @@ body {
   padding: 12px;
   background-color: var(--background);
   font-size: 0.9rem;
+}
+
+input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
 }
 
 header {
@@ -91,7 +125,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.1rem;
 }
 
@@ -113,7 +147,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.1rem;
 }
 
@@ -171,7 +205,7 @@ section h3 {
 
 .activity-card h4 {
   margin-bottom: 8px;
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1rem;
   letter-spacing: 0.3px;
   padding-bottom: 6px;
@@ -246,7 +280,7 @@ section h3 {
 }
 
 .participants-list h5 {
-  color: var(--primary);
+  color: var(--heading);
   margin-bottom: 5px;
   font-size: 0.8em;
 }
@@ -445,7 +479,7 @@ button {
 
 /* Login modal specific styling */
 #login-modal .modal-content h3 {
-  color: var(--primary);
+  color: var(--heading);
   font-size: 1.2rem;
   margin-bottom: 15px;
   text-align: center;
@@ -614,9 +648,23 @@ footer {
 
 /* User controls in header */
 #user-controls {
-  position: absolute;
-  top: 10px;
-  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: stretch;
+  order: -1;
+  margin: 0 15px 8px;
+}
+
+#theme-toggle[aria-pressed="true"] {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 3px;
 }
 
 #user-status {
